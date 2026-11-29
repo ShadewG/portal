@@ -26,7 +26,7 @@ export default async function NoAccessPage({ searchParams }: { searchParams: Pro
   return (
     <div className="pl pl-page">
       <main className="pl-narrow">
-        <div className="pl-eyebrow"><a className="pl-link" href="/" target="_top">Home</a></div>
+        <div className="pl-eyebrow"><a className="pl-link" href="/" target="_top">Apps</a></div>
         {!signedIn ? (
           <>
             <h1>Sign in to continue</h1>
@@ -40,7 +40,7 @@ export default async function NoAccessPage({ searchParams }: { searchParams: Pro
             <h1>This page is not open for you</h1>
             <p className="pl-dim">{who} decide who can open what. Ask one of them in Discord if you need it.</p>
             <div className="pl-row" style={{ marginTop: 20 }}>
-              <a className="pl-btn pl-btn-main" href="/" target="_top">Back to Home</a>
+              <a className="pl-btn pl-btn-main" href="/" target="_top">Back to Apps</a>
             </div>
           </>
         ) : view.has ? (
@@ -49,7 +49,7 @@ export default async function NoAccessPage({ searchParams }: { searchParams: Pro
             <p className="pl-dim">{view.holderNote ?? view.line}</p>
             <div className="pl-row" style={{ marginTop: 20 }}>
               <a className="pl-btn pl-btn-main" href={view.openHref} target="_top">Open {view.name}</a>
-              <a className="pl-link" href="/" target="_top">Back to Home</a>
+              <a className="pl-link" href="/" target="_top">Back to Apps</a>
             </div>
           </>
         ) : view.refused && !view.open ? (
@@ -58,7 +58,7 @@ export default async function NoAccessPage({ searchParams }: { searchParams: Pro
             {view.line && <p className="pl-dim">{view.line}</p>}
             <p data-refused="1">{view.refused}</p>
             <div className="pl-row" style={{ marginTop: 20 }}>
-              <a className="pl-btn pl-btn-main" href="/" target="_top">Back to Home</a>
+              <a className="pl-btn pl-btn-main" href="/" target="_top">Back to Apps</a>
             </div>
           </>
         ) : (

@@ -190,7 +190,7 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <header className="ax-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }} aria-label="Home">⌘</a>
+          <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }} aria-label="Apps">⌘</a>
           <span style={{ color: "var(--border)" }}>/</span>
           <h1 style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: 0, color: "var(--amber)" }}>Access</h1>
         </div>

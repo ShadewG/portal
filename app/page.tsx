@@ -96,7 +96,7 @@ export default function Home() {
   return (
     <div className="pl pl-page">
       <header className="pl-top">
-        <h1 style={{ margin: 0, fontSize: 20 }}>Home</h1>
+        <h1 style={{ margin: 0, fontSize: 20 }}>Apps</h1>
         <nav aria-label="More">
           {who?.can && (
             <a className="pl-btn" href="/access" title={who.can === "manage" ? "Give and take access" : "See who has what (read only)"}>

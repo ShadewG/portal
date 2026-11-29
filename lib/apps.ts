@@ -134,8 +134,9 @@ export const sections: AppSection[] = [
       },
       {
         id: "insanity-courses",
-        name: "Courses",
-        description: "Internal training courses — scripting department lessons, videos, and supporting materials.",
+        // UX naming table v2.3 (28 Nov 2026): Training, not Courses. The id and learn.insanity.team stay.
+        name: "Training",
+        description: "Lessons, tool guides and videos for every department.",
         url: "https://learn.insanity.team",
         handoffPath: "/api/auth/portal",
         allowAnyAuthenticatedUser: true,
@@ -204,8 +205,9 @@ export const sections: AppSection[] = [
       },
       {
         id: "autobot",
-        name: "Autobot",
-        description: "Automated FOIA processing, document sorting, and case management.",
+        // UX naming table v2.3: WorkStation, not Autobot (the id and autobot.insanity.team stay).
+        name: "WorkStation",
+        description: "Your case workspace for outreach and research.",
         url: "https://autobot.insanity.team",
         handoffPath: "/api/auth/portal",
         allowedOrigins: ["https://autobot.insanity.team", "https://autobot.staging.insanity.team", "https://sincere-strength-production.up.railway.app", ...localOrigins, ...insanityOrigins],
@@ -236,7 +238,8 @@ export const sections: AppSection[] = [
       },
       {
         id: "foia-sorter",
-        name: "Case Profiles",
+        // UX naming table v2.3: FOIA Sorter, not Case Profiles.
+        name: "FOIA Sorter",
         description: "Strategic case profiles — overview, people, media, timeline, and storyboard for every FOIA case.",
         url: "https://foiasorter.insanity.team/app/",
         handoffPath: "/api/auth/portal",

@@ -25,7 +25,7 @@ export default function FeedbackButton({ page }: { page: "/" | "/access" }) {
   }, []);
   const tabName = () => (typeof document === "undefined" ? null
     : document.querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim() || null);
-  const where = () => (page === "/" ? "Home" : `Access${tabName() ? `, ${tabName()}` : ""}`);
+  const where = () => (page === "/" ? "Apps" : `Access${tabName() ? `, ${tabName()}` : ""}`);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();

@@ -3,7 +3,7 @@ import { SessionProvider } from "next-auth/react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: "Apps",
   description: "Unified portal for all services",
 };
 
