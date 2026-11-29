@@ -4,7 +4,7 @@ import AskBox from "./AskBox";
 import "../plain.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "No access · Home", robots: { index: false } };
+export const metadata = { title: "No access · Apps", robots: { index: false } };
 
 /**
  * The ONE no-access page (X6, R-3258 B8, 28 Nov 2026). Every refusal lands here with ?want=<grant id>: Portal

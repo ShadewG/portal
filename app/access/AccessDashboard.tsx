@@ -70,7 +70,7 @@ const nameOf = (p: { name: string | null; username: string }) => p.name ?? p.use
 const EFFECT_WORDS: Record<Effect, { text: string; title: string } | null> = {
   "now": { text: "takes effect now", title: "This app asks Portal on every click." },
   "next-sign-in": { text: "at next sign-in", title: "This app keeps its own sign-in, so a change reaches the person when they next sign in through Portal." },
-  "tile-only": { text: "tile only", title: "No Portal sign-in: this only shows or hides the tile on Home." },
+  "tile-only": { text: "tile only", title: "No Portal sign-in: this only shows or hides the tile on the Apps page." },
   "none": null,
 };
 /** Toggles that change nothing today are hidden (B4); they are listed read only under "Not in use yet". */

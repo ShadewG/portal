@@ -6,7 +6,7 @@ import FeedbackButton from "../FeedbackButton";
 import "./access.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Access · Home" };
+export const metadata = { title: "Access · Apps" };
 
 /** /access (R-2159 M3): owner + access admins change access; other Portal admins see it read-only; everyone else goes
  *  to the one no-access page (X6, was a bare 404) where they can ask to become an access admin (owner answers).

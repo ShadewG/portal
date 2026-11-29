@@ -4,6 +4,7 @@
  * WorkStation, Training, ...). Used by every Portal screen a person sees: Home tiles, the no-access page, the
  * Requests list and the grant labels on /access (lib/grants.ts). lib/apps.ts `name` stays the system name other
  * apps read through /api/apps (the workspace bar); renaming there waits for the S8 batch with redirects.
+ * 29 Nov 2026: lib/apps.ts names now follow the naming table too (Autobot -> WorkStation, Courses -> Training, Case Profiles -> FOIA Sorter).
  */
 export interface Plain { name: string; line: string; holderNote?: string }
 

@@ -47,7 +47,7 @@ export default function AskBox({ view }: { view: NoAccessView }) {
         <h1>You asked for {view.full}</h1>
         <p className="pl-dim">{view.line}</p>
         <p className="pl-note pl-ok" role="status">Asked on {day(asked)}. {view.deciders} will answer.</p>
-        <p className="pl-small">You will see the answer here and on Home.</p>
+        <p className="pl-small">You will see the answer here and on the Apps page.</p>
         <div className="pl-row" style={{ marginTop: 12 }}><a className="pl-btn" href="/" target="_top">Back to Apps</a></div>
       </>
     );
