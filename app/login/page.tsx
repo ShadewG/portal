@@ -161,7 +161,7 @@ function LoginCard({ callbackUrl }: { callbackUrl: string }) {
           marginBottom: 8,
         }}
       >
-        {desk ? "Insanity Desk" : text ? text.title : "Command Center"}
+        {desk ? "Insanity Desk" : text ? text.title : "Apps"}
       </h1>
       <p
         style={{
