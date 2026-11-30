@@ -5,8 +5,10 @@ import { applyPendingGrants } from "@/lib/pendingAccess";
 import { syncTeamDesk } from "@/lib/teamAccess";
 import { isTestDiscordId } from "@/lib/testUsers";
 
-/** GET /api/me — upsert user + return access map */
-export async function GET() {
+/** GET /api/me — upsert user + return access map.
+ *  ?with=session (SHELL-SPEC step 1, R-3258): also the signed-in person's display fields, so the workspace bar needs one
+ *  Portal call per bootstrap instead of /api/auth/session + /api/me. Same cookie, same checks; nothing else changes. */
+export async function GET(req?: Request) {
   try {
     const session = await auth();
     const user = session?.user as Record<string, unknown> | undefined;
@@ -57,6 +59,12 @@ export async function GET() {
       granted: new Set(accessRows.map((a) => a.appId)),
     });
 
+    const withSession = (() => { try { return new URL(req?.url ?? "http://x/").searchParams.get("with")?.split(",").includes("session") ?? false; } catch { return false; } })();
+    if (withSession) {
+      const s = (k: string) => (typeof user?.[k] === "string" ? (user[k] as string) : null);
+      return Response.json({ discordId, isAdmin: dbUser.isAdmin, access,
+        user: { discordId, globalName: s("globalName"), name: s("name"), username: s("username"), avatar: s("avatar") } });
+    }
     return Response.json({ discordId, isAdmin: dbUser.isAdmin, access });
   } catch (err) {
     console.error("[/api/me] Error:", err);
