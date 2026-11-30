@@ -198,7 +198,7 @@ export default function AdminPage() {
           gap: 12,
         }}
       >
-        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }}>⌘</a>
+        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
         <span style={{ color: "var(--border)" }}>/</span>
         <h1
           style={{

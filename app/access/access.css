@@ -4,11 +4,11 @@
 .ax-main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 140px; }
 .ax-header { border-bottom: 1px solid var(--border); padding: 14px clamp(14px, 4vw, 28px); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
 .ax-tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--border); padding: 0 clamp(6px, 3vw, 20px); }
-.ax-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: inherit; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 12px 10px; cursor: pointer; min-height: 40px; }
+.ax-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 12px 10px; cursor: pointer; min-height: 40px; }
 .ax-tab:hover { color: var(--text); }
 .ax-tab[aria-selected="true"] { color: var(--amber); border-bottom-color: var(--amber); }
 
-.ax-btn { font: inherit; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; min-height: 34px; }
+.ax-btn { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; min-height: 34px; }
 .ax-btn:hover:not(:disabled) { border-color: var(--border-bright); color: var(--text); background: var(--bg-hover); }
 .ax-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .ax-btn-primary { border-color: var(--amber); color: var(--amber); }
@@ -18,9 +18,9 @@
 .ax-input { font: inherit; font-size: 12px; padding: 8px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); min-height: 34px; min-width: 0; }
 .ax-input:focus, .ax-btn:focus-visible, .ax-tab:focus-visible, .ax-row:focus-visible, .ax-cell:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
 
-.ax-label { font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.ax-label { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
 .ax-card { border: 1px solid var(--border); background: var(--bg-surface); }
-.ax-badge { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 5px; border: 1px solid currentColor; white-space: nowrap; }
+.ax-badge { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 5px; border: 1px solid currentColor; white-space: nowrap; }
 
 /* people: list + detail */
 .ax-people { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -43,9 +43,9 @@
 
 /* matrix */
 .ax-matrix-wrap { overflow: auto; max-height: calc(100vh - 230px); border: 1px solid var(--border); }
-.ax-matrix { border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.ax-matrix { border-collapse: separate; border-spacing: 0; font-size: 12px; }
 .ax-matrix th, .ax-matrix td { border-bottom: 1px solid var(--border); padding: 4px; text-align: center; background: var(--bg); }
-.ax-matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-surface); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); vertical-align: bottom; min-width: 64px; max-width: 96px; }
+.ax-matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-surface); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); vertical-align: bottom; min-width: 64px; max-width: 96px; }
 .ax-matrix .ax-sticky { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 170px; max-width: 200px; border-right: 1px solid var(--border); }
 .ax-matrix thead .ax-sticky { z-index: 3; }
 .ax-matrix .ax-tabcol { background: var(--bg-elevated); }
@@ -54,7 +54,7 @@
 .ax-cell[data-staged="true"] { outline: 2px solid var(--amber); outline-offset: -2px; }
 .ax-cell:disabled { cursor: not-allowed; opacity: 0.5; }
 .ax-matrix-list { display: none; }
-.ax-chip { font: inherit; font-size: 11px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; }
+.ax-chip { font: inherit; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; }
 .ax-chip[data-on="true"] { border-color: var(--green); color: var(--green); background: rgba(34, 197, 94, 0.1); }
 .ax-chip[data-staged="true"] { outline: 2px solid var(--amber); outline-offset: -2px; }
 .ax-chip:disabled { opacity: 0.5; cursor: not-allowed; }

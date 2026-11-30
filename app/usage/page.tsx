@@ -189,7 +189,7 @@ export default function UsagePage() {
           flexWrap: "wrap",
         }}
       >
-        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }}>⌘</a>
+        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
         <span style={{ color: "var(--border)" }}>/</span>
         <h1 style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: 0 }}>
           AI Usage

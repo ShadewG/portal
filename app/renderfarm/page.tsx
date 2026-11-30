@@ -283,7 +283,7 @@ export default function RenderFarmPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <header style={{ borderBottom: "1px solid var(--border)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }}>⌘</a>
+        <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
         <span style={{ color: "var(--border)" }}>/</span>
         <h1 style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: 0 }}>Render Farm</h1>
         {data && (

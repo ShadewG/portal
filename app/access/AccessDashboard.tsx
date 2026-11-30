@@ -42,8 +42,8 @@ interface DryPerson {
 type Staged = Record<string, boolean>;
 type Tab = "people" | "matrix" | "audit" | "pending" | "presets" | "admins";
 const TABS: { id: Tab; label: string }[] = [
-  { id: "people", label: "People" }, { id: "matrix", label: "Matrix" }, { id: "audit", label: "Audit log" },
-  { id: "pending", label: "Pre-grants" }, { id: "presets", label: "Access packs" }, { id: "admins", label: "Access admins" },
+  { id: "people", label: "People" }, { id: "matrix", label: "Who has what" }, { id: "audit", label: "Audit log" },
+  { id: "pending", label: "Before they join" }, { id: "presets", label: "Bundles" }, { id: "admins", label: "Access admins" },
 ];
 
 /** Every write is sent as JSON (the server refuses other content types and cross-site origins). */
@@ -114,11 +114,11 @@ function Badges({ p }: { p: Person }) {
 
 function Box({ kind, children }: { kind: "error" | "info" | "warn"; children: React.ReactNode }) {
   const color = kind === "error" ? "var(--red)" : kind === "warn" ? "var(--amber)" : "var(--text-dim)";
-  return <div role={kind === "error" ? "alert" : undefined} style={{ padding: "10px 12px", border: `1px solid ${color}`, color, fontSize: 11, lineHeight: 1.5, marginBottom: 12 }}>{children}</div>;
+  return <div role={kind === "error" ? "alert" : undefined} style={{ padding: "10px 12px", border: `1px solid ${color}`, color, fontSize: 12, lineHeight: 1.5, marginBottom: 12 }}>{children}</div>;
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <div style={{ padding: "28px 16px", textAlign: "center", color: "var(--text-dim)", fontSize: 11 }}>{children}</div>;
+  return <div style={{ padding: "28px 16px", textAlign: "center", color: "var(--text-dim)", fontSize: 12 }}>{children}</div>;
 }
 
 export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: boolean }) {
@@ -190,14 +190,13 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <header className="ax-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 18 }} aria-label="Apps">⌘</a>
+          <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
           <span style={{ color: "var(--border)" }}>/</span>
           <h1 style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: 0, color: "var(--amber)" }}>Access</h1>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           {!manage && <span className="ax-badge" style={{ color: "var(--text-dim)" }}>Read only</span>}
           {isOwner && <span className="ax-badge" style={{ color: "var(--amber)" }}>Owner</span>}
-          <a href="/admin" style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "5px 10px", border: "1px solid var(--border)", color: "var(--text-dim)", textDecoration: "none" }}>Old admin page</a>
         </div>
       </header>
       <nav className="ax-tabs" role="tablist" aria-label="Access sections">
@@ -242,7 +241,7 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
       </main>
       {toast && (
         <div className="ax-toast ax-card" role="status" style={{ padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, borderColor: toast.error ? "var(--red)" : "var(--green)" }}>
-          <span style={{ fontSize: 11, color: toast.error ? "var(--red)" : "var(--text)", flex: 1 }}>{toast.text}</span>
+          <span style={{ fontSize: 12, color: toast.error ? "var(--red)" : "var(--text)", flex: 1 }}>{toast.text}</span>
           {toast.undo && manage && <button className="ax-btn" onClick={() => undoFromToast(toast.undo!)}>Undo</button>}
           <button className="ax-btn" aria-label="Close" onClick={() => setToast(null)}>×</button>
         </div>
@@ -316,7 +315,7 @@ function PeopleView({ state, list, selectedId, setSelectedId, manage, onSaved, s
             <Avatar url={p.avatarUrl} name={nameOf(p)} size={28} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <Who p={p} />
-              <span style={{ display: "block", fontSize: 10, color: "var(--text-muted)", marginTop: 2 }}>
+              <span style={{ display: "block", fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
                 {appCount(p)} apps{tabCount(p) ? `, ${tabCount(p)} tabs` : ""}
               </span>
             </span>
@@ -409,12 +408,12 @@ function PersonDetail({ state, person, manage, onSaved, onBack, showHistory }: {
         <span style={{ flex: 1, minWidth: 0, fontSize: g.kind === "tab" ? 11 : 12, fontWeight: g.kind === "app" ? 600 : 400, color: g.kind === "tab" ? "var(--text-dim)" : "var(--text)" }}>
           {g.label}
           {g.id === "pulse" && state.pulseIncluded.length > 0 && (
-            <span style={{ display: "block", fontSize: 10, fontWeight: 400, color: "var(--text-muted)", marginTop: 2 }}>
+            <span style={{ display: "block", fontSize: 12, fontWeight: 400, color: "var(--text-muted)", marginTop: 2 }}>
               Comes with it: {state.pulseIncluded.join(", ")}
             </span>
           )}
           {g.toggleNote && (
-            <span style={{ display: "block", fontSize: 10, fontWeight: 400, color: "var(--amber)", marginTop: 2 }}>{g.toggleNote}</span>
+            <span style={{ display: "block", fontSize: 12, fontWeight: 400, color: "var(--amber)", marginTop: 2 }}>{g.toggleNote}</span>
           )}
         </span>
         <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 4, justifyContent: "flex-end" }}>
@@ -432,7 +431,7 @@ function PersonDetail({ state, person, manage, onSaved, onBack, showHistory }: {
         <Avatar url={person.avatarUrl} name={nameOf(person)} size={40} />
         <div style={{ flex: "1 1 160px", minWidth: 0 }}>
           <div style={{ fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{nameOf(person)}</div>
-          {person.name && <div style={{ fontSize: 11, color: "var(--text-muted)", overflowWrap: "anywhere" }}>Discord: @{person.username}</div>}
+          {person.name && <div style={{ fontSize: 12, color: "var(--text-muted)", overflowWrap: "anywhere" }}>Discord: @{person.username}</div>}
           <div style={{ marginTop: 4 }}><Badges p={person} /></div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, flex: "1 1 220px", justifyContent: "flex-end" }}>
@@ -459,8 +458,8 @@ function PersonDetail({ state, person, manage, onSaved, onBack, showHistory }: {
           {notInUse.length > 0 && (
             <details style={{ padding: "10px 12px", borderTop: "1px solid var(--border)" }}>
               <summary className="ax-label" style={{ cursor: "pointer" }}>Not in use yet ({notInUse.length})</summary>
-              <div style={{ fontSize: 10, color: "var(--text-muted)", margin: "6px 0" }}>These switches change nothing today (open to everyone, decided by another list, or the app does not ask Portal yet), so they are hidden.</div>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 11, lineHeight: 1.8, color: "var(--text-dim)" }}>
+              <div style={{ fontSize: 12, color: "var(--text-muted)", margin: "6px 0" }}>These switches change nothing today (open to everyone, decided by another list, or the app does not ask Portal yet), so they are hidden.</div>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 12, lineHeight: 1.8, color: "var(--text-dim)" }}>
                 {notInUse.map((g) => <li key={g.id} title={g.note ?? undefined}>{g.full}: {storedOf(person, g.id) ? "on" : "off"}</li>)}
               </ul>
             </details>
@@ -471,11 +470,11 @@ function PersonDetail({ state, person, manage, onSaved, onBack, showHistory }: {
       {n > 0 && (
         <div className="ax-bar">
           <div className="ax-bar-inner">
-            <span style={{ fontSize: 11, color: "var(--amber)", fontWeight: 700 }}>{n} unsaved {n === 1 ? "change" : "changes"} for {nameOf(person)}</span>
+            <span style={{ fontSize: 12, color: "var(--amber)", fontWeight: 700 }}>{n} unsaved {n === 1 ? "change" : "changes"} for {nameOf(person)}</span>
             <input className="ax-input" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} aria-label="Note" style={{ flex: "1 1 200px" }} />
             <button className="ax-btn" onClick={() => { setStaged({}); setPresetMsg(null); setError(null); }} disabled={saving}>Discard</button>
             <button className="ax-btn ax-btn-primary" onClick={save} disabled={saving}>{saving ? "Saving..." : "Save"}</button>
-            {error && <span role="alert" style={{ flexBasis: "100%", fontSize: 11, color: "var(--red)" }}>Not saved: {error}</span>}
+            {error && <span role="alert" style={{ flexBasis: "100%", fontSize: 12, color: "var(--red)" }}>Not saved: {error}</span>}
           </div>
         </div>
       )}
@@ -492,11 +491,11 @@ function PreviewPanel({ catalog, preview, fallback, staged, error }: {
   return (
     <aside className="ax-card" style={{ padding: 14 }} aria-label="What they can see">
       <div className="ax-label" style={{ marginBottom: 4 }}>What they can see</div>
-      <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: 10 }}>{staged ? "After you save. Same rule Portal uses." : "Right now. Same rule Portal uses."}</div>
+      <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 10 }}>{staged ? "After you save. Same rule Portal uses." : "Right now. Same rule Portal uses."}</div>
       {error && <Box kind="error">Preview failed: {error}</Box>}
-      {!preview && !error && <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: 6 }}>Checking...</div>}
-      {shown.length === 0 ? <div style={{ fontSize: 11, color: "var(--text-dim)" }}>Nothing. They see only locked tiles.</div> : (
-        <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 11, lineHeight: 1.9 }}>
+      {!preview && !error && <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 6 }}>Checking...</div>}
+      {shown.length === 0 ? <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Nothing. They see only locked tiles.</div> : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 12, lineHeight: 1.9 }}>
           {shown.map((g) => {
             const gain = after.has(g.id) && !now.has(g.id);
             const lose = now.has(g.id) && !after.has(g.id);
@@ -562,7 +561,7 @@ function MatrixView({ state, list, manage, onSaved }: {
 
   return (
     <div>
-      <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: 8 }}>
+      <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 8 }}>
         Click cells to stage changes. Nothing is saved until you review and save. ★ = has it anyway (admin, owner or open to everyone).
       </div>
       {list.length === 0 ? <div className="ax-card"><Empty>Nobody matches. Clear the search or pick another filter.</Empty></div> : (
@@ -578,7 +577,7 @@ function MatrixView({ state, list, manage, onSaved }: {
                         {g.label}
                       </div>
                       {g.kind === "app" && tabsOf(g.id).length > 0 && (
-                        <button className="ax-btn" style={{ marginTop: 4, padding: "2px 6px", minHeight: 22, fontSize: 9 }} onClick={() => flipExpand(g.id)} aria-expanded={expanded.has(g.id)}>
+                        <button className="ax-btn" style={{ marginTop: 4, padding: "2px 6px", minHeight: 22, fontSize: 12 }} onClick={() => flipExpand(g.id)} aria-expanded={expanded.has(g.id)}>
                           {expanded.has(g.id) ? "− tabs" : `+ ${tabsOf(g.id).length} tabs`}
                         </button>
                       )}
@@ -627,7 +626,7 @@ function MatrixView({ state, list, manage, onSaved }: {
                   <span style={{ flex: 1, minWidth: 0 }}><Who p={p} /></span>
                   <Badges p={p} />
                 </div>
-                {p.lockedReason && manage && <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: 6 }}>Locked: {p.lockedReason}</div>}
+                {p.lockedReason && manage && <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 6 }}>Locked: {p.lockedReason}</div>}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {cols.map((g) => {
                     const v = valueOf(p, staged[p.id], g.id);
@@ -648,11 +647,11 @@ function MatrixView({ state, list, manage, onSaved }: {
       {n > 0 && !dry && (
         <div className="ax-bar">
           <div className="ax-bar-inner">
-            <span style={{ fontSize: 11, color: "var(--amber)", fontWeight: 700 }}>{n} unsaved {n === 1 ? "change" : "changes"} for {peopleN} {peopleN === 1 ? "person" : "people"}</span>
+            <span style={{ fontSize: 12, color: "var(--amber)", fontWeight: 700 }}>{n} unsaved {n === 1 ? "change" : "changes"} for {peopleN} {peopleN === 1 ? "person" : "people"}</span>
             <span style={{ flex: 1 }} />
             <button className="ax-btn" onClick={() => setStaged({})} disabled={busy}>Discard</button>
             <button className="ax-btn ax-btn-primary" onClick={review} disabled={busy}>{busy ? "Checking..." : "Review and save"}</button>
-            {error && <span role="alert" style={{ flexBasis: "100%", fontSize: 11, color: "var(--red)" }}>{error}</span>}
+            {error && <span role="alert" style={{ flexBasis: "100%", fontSize: 12, color: "var(--red)" }}>{error}</span>}
           </div>
         </div>
       )}
@@ -666,7 +665,7 @@ function MatrixView({ state, list, manage, onSaved }: {
               {dry.map((d) => (
                 <div key={d.userId} style={{ border: "1px solid var(--border)", padding: 10 }}>
                   <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 6 }}>{(() => { const p = byId.get(d.userId); return p ? nameOf(p) : d.username; })()}</div>
-                  <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 11, lineHeight: 1.8 }}>
+                  <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 12, lineHeight: 1.8 }}>
                     {d.changes.map((c) => (
                       <li key={c.grantId} style={{ color: c.stale ? "var(--amber)" : "var(--text-dim)" }}>
                         {label(c.grantId)}: {onOff(c.from)} → <span style={{ color: c.to ? "var(--green)" : "var(--red)" }}>{onOff(c.to)}</span>{c.stale ? " (changed since)" : ""}
@@ -674,11 +673,11 @@ function MatrixView({ state, list, manage, onSaved }: {
                     ))}
                   </ul>
                   {(d.gains.length > 0 || d.loses.length > 0) ? (
-                    <div style={{ fontSize: 10, marginTop: 6, lineHeight: 1.7 }}>
+                    <div style={{ fontSize: 12, marginTop: 6, lineHeight: 1.7 }}>
                       {d.gains.length > 0 && <div style={{ color: "var(--green)" }}>Can now open: {d.gains.map(label).join(", ")}</div>}
                       {d.loses.length > 0 && <div style={{ color: "var(--red)" }}>Can no longer open: {d.loses.map(label).join(", ")}</div>}
                     </div>
-                  ) : <div style={{ fontSize: 10, marginTop: 6, color: "var(--text-muted)" }}>What they can open does not change.</div>}
+                  ) : <div style={{ fontSize: 12, marginTop: 6, color: "var(--text-muted)" }}>What they can open does not change.</div>}
                 </div>
               ))}
             </div>
@@ -702,7 +701,7 @@ function plainRefusal(msg: string, label: (id: string) => string): string {
   const m = msg.match(/^(.*) changed since$/);
   if (m) return `${label(m[1])} changed after this. Undo the newer change first.`;
   if (/user is gone/.test(msg)) return "That person no longer exists.";
-  if (/pre-grant/.test(msg)) return "Pre-grants by email cannot be undone here.";
+  if (/pre-grant/.test(msg)) return "Access set before someone joins cannot be undone here.";
   return msg.charAt(0).toUpperCase() + msg.slice(1) + ".";
 }
 
@@ -776,8 +775,8 @@ function AuditView({ people, catalog, manage, personFilter, setPersonFilter, onU
           {changes?.map((c) => (
             <div key={c.changeId} className="ax-card" style={{ padding: 12, opacity: c.undoneAt ? 0.7 : 1 }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", marginBottom: 8 }}>
-                <span style={{ fontSize: 11, fontWeight: 700 }}>{when(c.at)}</span>
-                <span style={{ fontSize: 11, color: "var(--text-dim)" }}>by {c.by}</span>
+                <span style={{ fontSize: 12, fontWeight: 700 }}>{when(c.at)}</span>
+                <span style={{ fontSize: 12, color: "var(--text-dim)" }}>by {c.by}</span>
                 {c.rows.length > 1 && <span className="ax-badge" style={{ color: "var(--text-dim)" }}>{c.rows.length} changes</span>}
                 {c.isUndo && <span className="ax-badge" style={{ color: "var(--accent)" }}>Undo{c.undoOfAt ? ` of ${when(c.undoOfAt)}` : ""}</span>}
                 {c.undoneAt && <span className="ax-badge" style={{ color: "var(--text-muted)" }}>Undone {when(c.undoneAt)} by {c.undoneBy}</span>}
@@ -786,7 +785,7 @@ function AuditView({ people, catalog, manage, personFilter, setPersonFilter, onU
                   <button className="ax-btn" onClick={() => undo(c)} disabled={busy === c.changeId}>{busy === c.changeId ? "Undoing..." : "Undo"}</button>
                 )}
               </div>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 11, lineHeight: 1.8 }}>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, fontSize: 12, lineHeight: 1.8 }}>
                 {c.rows.map((r, i) => (
                   <li key={i} style={{ overflowWrap: "anywhere" }}>
                     <span style={{ fontWeight: 600 }}>{r.person}</span>
@@ -795,8 +794,8 @@ function AuditView({ people, catalog, manage, personFilter, setPersonFilter, onU
                   </li>
                 ))}
               </ul>
-              {c.note && <div style={{ fontSize: 10, color: "var(--text-dim)", marginTop: 6 }}>Note: {c.note}</div>}
-              {undoErr[c.changeId] && <div role="alert" style={{ fontSize: 11, color: "var(--red)", marginTop: 6 }}>Undo refused: {undoErr[c.changeId]}</div>}
+              {c.note && <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 6 }}>Note: {c.note}</div>}
+              {undoErr[c.changeId] && <div role="alert" style={{ fontSize: 12, color: "var(--red)", marginTop: 6 }}>Undo refused: {undoErr[c.changeId]}</div>}
             </div>
           ))}
           {more && <button className="ax-btn" onClick={loadMore} style={{ alignSelf: "center" }}>Load more</button>}
@@ -818,20 +817,20 @@ function PendingView() {
   const color = (s: string) => (s === "applied" ? "var(--green)" : s.startsWith("waiting") ? "var(--amber)" : "var(--text-muted)");
   return (
     <div>
-      <div style={{ fontSize: 11, color: "var(--text-dim)", marginBottom: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 12, lineHeight: 1.6 }}>
         Access set by email before the person signs in. It applies when they sign in with Discord and Discord says the email is verified.
-        People who signed in before this check wait until they sign in again. Add or remove pre-grants on the old admin page.
+        People who signed in before this check wait until they sign in again. To add or remove one, use the <a href="/admin" style={{ color: "var(--text)" }}>old admin page</a>.
       </div>
-      {error ? <Box kind="error">Could not load pre-grants: {error} <button className="ax-btn" onClick={load} style={{ marginLeft: 8 }}>Try again</button></Box>
-        : !rows ? <div className="ax-card"><Empty>Loading pre-grants...</Empty></div>
-        : rows.length === 0 ? <div className="ax-card"><Empty>No pre-grants by email.</Empty></div> : (
+      {error ? <Box kind="error">Could not load this list: {error} <button className="ax-btn" onClick={load} style={{ marginLeft: 8 }}>Try again</button></Box>
+        : !rows ? <div className="ax-card"><Empty>Loading...</Empty></div>
+        : rows.length === 0 ? <div className="ax-card"><Empty>Nobody is set up before joining.</Empty></div> : (
           <div className="ax-card">
             {rows.map((r) => (
-              <div key={r.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 12px", padding: "10px 12px", borderTop: "1px solid var(--border)", fontSize: 11 }}>
+              <div key={r.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 12px", padding: "10px 12px", borderTop: "1px solid var(--border)", fontSize: 12 }}>
                 <span style={{ fontWeight: 600, flex: "1 1 200px", overflowWrap: "anywhere" }}>{r.email}</span>
                 <span style={{ flex: "1 1 160px", color: "var(--text-dim)" }}>{r.grantLabel}: {onOff(r.granted)}</span>
                 <span className="ax-badge" style={{ color: color(r.status) }}>{r.status}</span>
-                <span style={{ flex: "1 1 100%", fontSize: 10, color: "var(--text-muted)" }}>
+                <span style={{ flex: "1 1 100%", fontSize: 12, color: "var(--text-muted)" }}>
                   Set {when(r.createdAt)}{r.by ? ` by ${r.by}` : ""}{r.person ? ` · ${r.status === "applied" ? "applied to" : "matches"} ${r.person}` : ""}{r.resolvedAt ? ` · ${when(r.resolvedAt)}` : ""}
                 </span>
               </div>
@@ -891,7 +890,7 @@ function PresetsView({ state, manage, reload, notify }: { state: State; manage: 
   return (
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginBottom: 12 }}>
-        <div style={{ fontSize: 11, color: "var(--text-dim)", flex: "1 1 280px", lineHeight: 1.6 }}>
+        <div style={{ fontSize: 12, color: "var(--text-dim)", flex: "1 1 280px", lineHeight: 1.6 }}>
           A preset is a list of apps and tabs. On a person&apos;s page it only fills the toggles. Editing or deleting a preset never changes anyone.
         </div>
         {manage && !editing && <button className="ax-btn ax-btn-primary" onClick={() => setEditing({ id: null, name: "", description: "", grantIds: new Set() })}>New preset</button>}
@@ -923,11 +922,11 @@ function PresetsView({ state, manage, reload, notify }: { state: State; manage: 
           {state.presets.map((p) => (
             <div key={p.id} className="ax-card" style={{ padding: 14 }}>
               <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>{p.name}</div>
-              {p.description && <div style={{ fontSize: 11, color: "var(--text-dim)", marginBottom: 8 }}>{p.description}</div>}
+              {p.description && <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 8 }}>{p.description}</div>}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 10 }}>
-                {p.grantIds.length === 0 ? <span style={{ fontSize: 10, color: "var(--text-muted)" }}>No apps</span> : p.grantIds.map((g) => <span key={g} className="ax-badge" style={{ color: "var(--text-dim)" }}>{label(g)}</span>)}
+                {p.grantIds.length === 0 ? <span style={{ fontSize: 12, color: "var(--text-muted)" }}>No apps</span> : p.grantIds.map((g) => <span key={g} className="ax-badge" style={{ color: "var(--text-dim)" }}>{label(g)}</span>)}
               </div>
-              <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: manage ? 10 : 0 }}>Updated {when(p.updatedAt)}{p.by ? ` · made by ${p.by}` : ""}</div>
+              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: manage ? 10 : 0 }}>Updated {when(p.updatedAt)}{p.by ? ` · made by ${p.by}` : ""}</div>
               {manage && (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <button className="ax-btn" onClick={() => { setConfirmDel(null); setEditing({ id: p.id, name: p.name, description: p.description ?? "", grantIds: new Set(p.grantIds) }); }}>Edit</button>
@@ -983,7 +982,7 @@ function AdminsView({ people, isOwner, reload, notify }: { people: Person[]; isO
   );
   return (
     <div style={{ maxWidth: 720 }}>
-      <div style={{ fontSize: 11, color: "var(--text-dim)", marginBottom: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 12, lineHeight: 1.6 }}>
         Access admins can change anyone&apos;s access except the owner&apos;s and their own. Only the owner adds or removes them. Every change is in the audit log.
       </div>
       <div className="ax-card" style={{ marginBottom: 14 }}>
@@ -998,7 +997,7 @@ function AdminsView({ people, isOwner, reload, notify }: { people: Person[]; isO
           </select>
           <button className="ax-btn ax-btn-primary" disabled={!pick || busy} onClick={() => set(pick, true)}>Make access admin</button>
         </div>
-      ) : <div style={{ fontSize: 10, color: "var(--text-muted)" }}>Only the owner can change this list.</div>}
+      ) : <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Only the owner can change this list.</div>}
     </div>
   );
 }

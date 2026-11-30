@@ -150,7 +150,6 @@ function LoginCard({ callbackUrl }: { callbackUrl: string }) {
         width: "100%",
       }}
     >
-      {desk ? null : <div style={{ fontSize: 32, marginBottom: 8 }}>⌘</div>}
       <h1
         style={{
           fontSize: 14,
@@ -171,7 +170,7 @@ function LoginCard({ callbackUrl }: { callbackUrl: string }) {
           letterSpacing: "0.05em",
         }}
       >
-        {approve ? "Sign in with your Discord account to finish signing in the Insanity Desk app." : desk ? "For everyone on the Insanity team: sign in with the Discord account you use on the team's server." : text ? text.line : "Authenticate to continue"}
+        {approve ? "Sign in with your Discord account to finish signing in the Insanity Desk app." : desk ? "For everyone on the Insanity team: sign in with the Discord account you use on the team's server." : text ? text.line : "Sign in with Discord to continue."}
       </p>
       {viaBrowser ? <BrowserSignIn callbackUrl={callbackUrl} onHere={() => signIn("discord", { callbackUrl })} /> : (
       <button
