@@ -23,6 +23,7 @@
 .ax-badge { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 5px; border: 1px solid currentColor; white-space: nowrap; }
 
 /* people: list + detail */
+.ax-list { max-height: calc(100vh - 220px); overflow-y: auto; }
 .ax-people { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
 .ax-person-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; padding: 8px 12px; cursor: pointer; min-height: 48px; }
 .ax-person-item:hover { background: var(--bg-hover); }
@@ -71,6 +72,7 @@
 @media (max-width: 960px) {
   .ax-people { grid-template-columns: 1fr; }
   .ax-people[data-selected="true"] .ax-list { display: none; }
+  .ax-list { max-height: none; overflow-y: visible; }   /* one column: the list scrolls with the page (R-3266) */
   .ax-people[data-selected="false"] .ax-detail-col { display: none; }
   .ax-back { display: inline-flex; }
   .ax-detail { grid-template-columns: 1fr; }

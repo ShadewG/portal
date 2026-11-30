@@ -187,7 +187,7 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
   }, [people, q, filter, state?.baseline]);
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", paddingBottom: 80 }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <header className="ax-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
@@ -309,14 +309,14 @@ function PeopleView({ state, list, selectedId, setSelectedId, manage, onSaved, s
   const tabCount = (p: Person) => state.catalog.filter((g) => g.kind === "tab" && p.sees.includes(g.id)).length;
   return (
     <div className="ax-people" data-selected={selected ? "true" : "false"}>
-      <div className="ax-list ax-card" style={{ maxHeight: "calc(100vh - 220px)", overflowY: "auto" }}>
+      <div className="ax-list ax-card">
         {list.length === 0 ? <Empty>Nobody matches. Clear the search or pick another filter.</Empty> : list.map((p) => (
           <button key={p.id} className="ax-person-item" aria-current={p.id === selectedId} onClick={() => setSelectedId(p.id)}>
             <Avatar url={p.avatarUrl} name={nameOf(p)} size={28} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <Who p={p} />
               <span style={{ display: "block", fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
-                {appCount(p)} apps{tabCount(p) ? `, ${tabCount(p)} tabs` : ""}
+                {appCount(p)} {appCount(p) === 1 ? "app" : "apps"}{tabCount(p) ? `, ${tabCount(p)} ${tabCount(p) === 1 ? "tab" : "tabs"}` : ""}
               </span>
             </span>
             <Badges p={p} />
@@ -578,7 +578,7 @@ function MatrixView({ state, list, manage, onSaved }: {
                       </div>
                       {g.kind === "app" && tabsOf(g.id).length > 0 && (
                         <button className="ax-btn" style={{ marginTop: 4, padding: "2px 6px", minHeight: 22, fontSize: 12 }} onClick={() => flipExpand(g.id)} aria-expanded={expanded.has(g.id)}>
-                          {expanded.has(g.id) ? "− tabs" : `+ ${tabsOf(g.id).length} tabs`}
+                          {expanded.has(g.id) ? "− tabs" : `+ ${tabsOf(g.id).length} ${tabsOf(g.id).length === 1 ? "tab" : "tabs"}`}
                         </button>
                       )}
                     </th>
