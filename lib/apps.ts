@@ -217,7 +217,7 @@ export const sections: AppSection[] = [
         id: "autobot",
         // UX naming table v2.3: WorkStation, not Autobot (the id and autobot.insanity.team stay).
         name: "WorkStation",
-        description: "Your case workspace for outreach and research.",
+        description: "Your cases: outreach and research in one place.",
         url: "https://autobot.insanity.team",
         handoffPath: "/api/auth/portal",
         allowedOrigins: ["https://autobot.insanity.team", "https://autobot.staging.insanity.team", "https://sincere-strength-production.up.railway.app", ...localOrigins, ...insanityOrigins],
