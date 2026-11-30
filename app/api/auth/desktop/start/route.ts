@@ -7,7 +7,7 @@ import { COOKIE, COOKIE_PATH, TTL_MS, clientIp, secureCookies, startPending } fr
 export async function POST(req: NextRequest) {
   const origin = portalOrigin(req);
   if (req.headers.get("origin") !== origin) return Response.json({ error: "Not from Portal" }, { status: 403 });
-  if (!/InsanityDesk\//.test(req.headers.get("user-agent") ?? "")) return Response.json({ error: "Only the Insanity Desk app signs in this way" }, { status: 400 });
+  if (!/InsanityDesk\//.test(req.headers.get("user-agent") ?? "")) return Response.json({ error: "Only the Desk app signs in this way" }, { status: 400 });
   const e = startPending(clientIp(req));
   if (!e) return Response.json({ error: "Too many sign-ins waiting. Wait a few minutes and try again." }, { status: 429 });
   const res = Response.json(
