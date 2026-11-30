@@ -73,7 +73,7 @@ export const sections: AppSection[] = [
         // the farm" (admins always may): owner, 24 Sep 2026, Samuel + Austin.
         id: "renderfarm",
         name: "Render Farm",
-        description: "After Effects renders: what is rendering now, the queue, finished renders and failures.",
+        description: "Renders your After Effects projects for you.",
         url: "https://portal.insanity.team/renderfarm",
         requireExplicitGrant: true,
         icon: "▣",
@@ -229,7 +229,7 @@ export const sections: AppSection[] = [
       {
         id: "police-report-analyzer",
         name: "Police Report Analyzer",
-        description: "AI analysis of police reports — entity extraction, timeline reconstruction, and red flag detection.",
+        description: "Reads a police report and lists what matters.",
         url: "https://foia-agent-police-report.up.railway.app",
         handoffPath: "/auth/portal",
         allowedOrigins: ["https://foia-agent-police-report.up.railway.app", ...localOrigins],
@@ -252,7 +252,7 @@ export const sections: AppSection[] = [
         id: "foia-sorter",
         // UX naming table v2.3: FOIA Sorter, not Case Profiles.
         name: "FOIA Sorter",
-        description: "Strategic case profiles — overview, people, media, timeline, and storyboard for every FOIA case.",
+        description: "Sort and track every FOIA case.",
         url: "https://foiasorter.insanity.team/app/",
         handoffPath: "/api/auth/portal",
         allowedOrigins: [

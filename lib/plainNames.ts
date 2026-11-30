@@ -10,7 +10,7 @@ export interface Plain { name: string; line: string; holderNote?: string }
 
 const PLAIN: Record<string, Plain> = {
   "pulse": { name: "Pulse", line: "Production numbers, stuck cases and FOIA cases for leads." },
-  "renderfarm": { name: "Render Farm", line: "After Effects renders: what is rendering, the queue and failures." },
+  "renderfarm": { name: "Render Farm", line: "Renders your After Effects projects for you." },
   "patreon": { name: "Patreon preview", line: "What a Patreon members package looks like." },
   "desk": { name: "Desk", line: "Your day in one place: reviews, projects and the team." },
   "ayoub-private-assistant": { name: "Ayoub Assistant", line: "Ayoub's own assistant." },
@@ -22,9 +22,9 @@ const PLAIN: Record<string, Plain> = {
   "kpi": { name: "KPI", line: "The monthly numbers." },
   "foia-researcher": { name: "FOIA Researcher", line: "Writes and tracks FOIA requests." },
   "autobot": { name: "WorkStation", line: "Your cases: documents, sorting and case work." },
-  "police-report-analyzer": { name: "Police Report Analyzer", line: "Reads a police report: names, timeline and red flags." },
+  "police-report-analyzer": { name: "Police Report Analyzer", line: "Reads a police report and lists what matters." },
   "pd-lookup": { name: "Departments", line: "Police department contacts and FOIA details." },
-  "foia-sorter": { name: "FOIA Sorter", line: "Every FOIA case: people, media, timeline and storyboard." },
+  "foia-sorter": { name: "FOIA Sorter", line: "Sort and track every FOIA case." },
   "video-review": { name: "Video Review", line: "Watch cuts and leave notes on them." },
   "invoicing": { name: "Invoicing", line: "Send your invoices and see payments." },
   "foia-bot": { name: "FOIA Bot", line: "Old tool that files FOIA requests by itself." },
