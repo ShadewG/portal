@@ -23,6 +23,17 @@ export default function FeedbackButton({ page }: { page: "/" | "/access" }) {
     measure();
     return () => { mo.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
+  // SHELL-SPEC step 4a: the shared top bar has its own Help menu with "This is confusing"; while it is on screen it sets
+  // <html data-insanity-help>, and this button steps aside so a page never shows two. Checked on mount and on every change.
+  const [barHelp, setBarHelp] = useState(false);
+  useEffect(() => {
+    const el = document.documentElement;
+    const read = () => setBarHelp(el.hasAttribute("data-insanity-help"));
+    const mo = new MutationObserver(read);
+    mo.observe(el, { attributes: true, attributeFilter: ["data-insanity-help"] });
+    read();
+    return () => mo.disconnect();
+  }, []);
   const tabName = () => (typeof document === "undefined" ? null
     : document.querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim() || null);
   const where = () => (page === "/" ? "Apps" : `Access${tabName() ? `, ${tabName()}` : ""}`);
@@ -49,6 +60,7 @@ export default function FeedbackButton({ page }: { page: "/" | "/access" }) {
     } finally { setBusy(false); }
   }
 
+  if (barHelp) return null;
   const btn: React.CSSProperties = { minHeight: 44, padding: "0 16px", font: "600 15px var(--font-sans, system-ui)", cursor: "pointer",
     border: "1px solid var(--border-bright)", background: "transparent", color: "var(--text-dim)" };
   return (
