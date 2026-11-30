@@ -1,10 +1,11 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { sections, type AppConfig } from "@/lib/apps";
 import { plainOf } from "@/lib/plainNames";
 import FeedbackButton from "./FeedbackButton";
+import { copyLink, pageLink, useInsanityMenu, type MenuItem } from "./useInsanityMenu";
 import "./plain.css";
 
 /**
@@ -93,8 +94,22 @@ export default function Home() {
   // already leaves out open asks for grants the person holds now (lib/accessRequests.ts heldOpenAsks).
   const openAsks = locked.filter((a) => askOf.get(a.id)?.state === "open").length + askedElsewhere.length;
 
+  // R-3680: right-click / long-press an app tile: Open, Open in new tab | Copy link (the tile's own Portal link). Needs the bar's menu.
+  const page = useRef<HTMLDivElement>(null);
+  useInsanityMenu(page, "a.pl-tile[href]", (el): MenuItem[] | null => {
+    const href = el.getAttribute("href");
+    if (!href) return null;
+    const link = pageLink(href);
+    return [
+      { label: "Open", icon: "open", onSelect: () => (el as HTMLAnchorElement).click() },
+      { label: "Open in new tab", icon: "newtab", href: link, newTab: true },
+      { separator: true },
+      { label: "Copy link", icon: "link", onSelect: () => copyLink(link) },
+    ];
+  });
+
   return (
-    <div className="pl pl-page">
+    <div ref={page} className="pl pl-page">
       <header className="pl-top">
         <h1 style={{ margin: 0, fontSize: 20 }}>Apps</h1>
         <nav aria-label="More">

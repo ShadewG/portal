@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { copyLink, copyText, pageLink, useInsanityMenu, type MenuItem } from "../useInsanityMenu";
 import "../plain.css";
 
 /**
@@ -92,8 +93,29 @@ export default function RequestsPanel({ manage, notify, onChanged, openPerson }:
 
   const open = data?.open ?? [];
   const answered = data?.answered ?? [];
+  // R-3680: right-click / long-press a request: Open (the person), Open in new tab | Copy link to the person | Copy request id |
+  // the card's own buttons for this viewer (Approve, Decline; Undo under Answered), destructive last. Needs the bar's menu.
+  const box = useRef<HTMLElement>(null);
+  useInsanityMenu(box, ".pl-req[data-req-id]", (el): MenuItem[] | null => {
+    const r = [...open, ...answered].find((x) => x.id === el.dataset.reqId);
+    if (!r) return null;
+    const link = pageLink(`/access?person=${encodeURIComponent(r.person.id)}`);
+    const free = busy !== r.id;
+    const isOpen = r.state === "open";
+    return [
+      { label: "Open", icon: "user", onSelect: () => openPerson(r.person.id) },
+      { label: "Open in new tab", icon: "newtab", href: link, newTab: true },
+      { separator: true },
+      { label: "Copy link to person", icon: "link", onSelect: () => copyLink(link) },
+      { label: "Copy request id", icon: "id", onSelect: () => copyText(r.id, "Request id copied") },
+      { separator: true },
+      { label: "Approve", icon: "check", hidden: !(manage && isOpen && r.canAnswer && free), onSelect: () => answer(r, "approve") },
+      { label: "Decline", icon: "x", danger: true, hidden: !(manage && isOpen && r.canAnswer && free), onSelect: () => { setDeclining(r.id); setNote(""); } },
+      { label: "Undo", icon: "undo", danger: true, hidden: !(manage && r.state === "approved" && r.changeId && !r.undone && free), onSelect: () => undo(r) },
+    ];
+  });
   return (
-    <section className="pl pl-card" style={{ padding: 0, marginBottom: 20 }} aria-label="Requests" data-requests={open.length}>
+    <section ref={box} className="pl pl-card" style={{ padding: 0, marginBottom: 20 }} aria-label="Requests" data-requests={open.length}>
       <div style={{ padding: "14px 16px 4px" }}>
         <h2 style={{ marginBottom: 4 }}>Requests{open.length ? `: ${open.length} waiting` : ""}</h2>
         {!manage && <p className="pl-small">Read only. Samuel and the access admins answer these.</p>}
@@ -102,7 +124,7 @@ export default function RequestsPanel({ manage, notify, onChanged, openPerson }:
       {!error && !data && <p className="pl-dim" style={{ padding: "0 16px 14px" }} role="status">Loading requests...</p>}
       {data && open.length === 0 && <p className="pl-dim" style={{ padding: "0 16px 14px" }}>Nobody is waiting for access. When someone presses &quot;Ask for access&quot;, it shows here.</p>}
       {open.map((r) => (
-        <div className="pl-req" key={r.id} data-ask={r.grantId}>
+        <div className="pl-req" key={r.id} data-ask={r.grantId} data-req-id={r.id}>
           <div><b>{nameOf(r.person)}</b>{r.person.name && <span className="pl-small"> @{r.person.username}</span>} asked for <b>{r.grant}</b></div>
           <div className="pl-small">{day(r.at)}{r.line ? ` · ${r.line}` : ""}</div>
           {r.reason && <p className="pl-quote">&quot;{r.reason}&quot;</p>}
@@ -130,7 +152,7 @@ export default function RequestsPanel({ manage, notify, onChanged, openPerson }:
         <details style={{ borderTop: "1px solid var(--border)" }}>
           <summary className="pl-sum">Answered in the last 14 days ({answered.length})</summary>
           {answered.map((r) => (
-            <div className="pl-req" key={r.id} style={{ borderTop: "1px solid var(--border)" }}>
+            <div className="pl-req" key={r.id} data-req-id={r.id} style={{ borderTop: "1px solid var(--border)" }}>
               <div><b>{nameOf(r.person)}</b>: {r.grant}</div>
               <div className="pl-small">
                 {r.state === "approved" ? "Approved" : "Declined"} {day(r.answeredAt)}{r.by ? ` by ${r.by}` : ""}{r.note ? `: "${r.note}"` : ""}{r.undone ? " · undone" : ""}

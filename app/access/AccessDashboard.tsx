@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sections } from "@/lib/apps";
 import RequestsPanel from "./RequestsPanel";
+import { copyLink, copyText, pageLink, useInsanityMenu, type MenuItem } from "../useInsanityMenu";
 
 /**
  * /access dashboard (R-2159 M3). Client only renders and stages; every rule and every write is on the server
@@ -186,8 +187,24 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
     });
   }, [people, q, filter, state?.baseline]);
 
+  // R-3680: right-click / long-press a person in the list: Open, Open in new tab | Copy link (/access?person=) | Copy Discord
+  // username. Needs the bar's menu (window.InsanityMenu); without it the browser menu stays.
+  const page = useRef<HTMLDivElement>(null);
+  useInsanityMenu(page, ".ax-person-item[data-person-id]", (el): MenuItem[] | null => {
+    const p = people.find((x) => x.id === el.dataset.personId);
+    if (!p) return null;
+    const link = pageLink(`/access?person=${encodeURIComponent(p.id)}`);
+    return [
+      { label: "Open", icon: "user", onSelect: () => { setTab("people"); setSelectedId(p.id); } },
+      { label: "Open in new tab", icon: "newtab", href: link, newTab: true },
+      { separator: true },
+      { label: "Copy link", icon: "link", onSelect: () => copyLink(link) },
+      { label: "Copy Discord username", icon: "id", onSelect: () => copyText(p.username, "Username copied") },
+    ];
+  });
+
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
+    <div ref={page} style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <header className="ax-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
@@ -311,7 +328,7 @@ function PeopleView({ state, list, selectedId, setSelectedId, manage, onSaved, s
     <div className="ax-people" data-selected={selected ? "true" : "false"}>
       <div className="ax-list ax-card">
         {list.length === 0 ? <Empty>Nobody matches. Clear the search or pick another filter.</Empty> : list.map((p) => (
-          <button key={p.id} className="ax-person-item" aria-current={p.id === selectedId} onClick={() => setSelectedId(p.id)}>
+          <button key={p.id} className="ax-person-item" data-person-id={p.id} aria-current={p.id === selectedId} onClick={() => setSelectedId(p.id)}>
             <Avatar url={p.avatarUrl} name={nameOf(p)} size={28} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <Who p={p} />
