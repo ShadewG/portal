@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { fmtWhen, noticeText, premiereLine, PREMIERE_DONE as DONE } from "@/lib/renderfarmView";
+import { fmtWhen, noticeText, premiereLine, splitReason, PREMIERE_DONE as DONE } from "@/lib/renderfarmView";
 
 /**
  * Premiere renders queue (owner, 16 Nov 2026): queue Premiere projects by name, change the order freely, and let the
@@ -439,6 +439,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                   <span style={{ display: "block", fontSize: 11, color: "var(--text-dim)" }}>
                     {j.held ? "On hold · " : ""}
                     {j.label}
+                    {j.state === "failed" && splitReason(j.note).plain ? ` · ${splitReason(j.note).plain}` : ""}
                     {j.blockers.length ? ` · ${j.blockers.length} to decide` : ""}
                     {j.minutes ? ` · ${Math.round(j.minutes)} min` : ""}
                     {j.gb ? ` · ${j.gb.toFixed(0)} GB` : ""}
@@ -466,7 +467,12 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
               {isOpen && (
                 <div style={{ marginTop: 8, paddingLeft: canControl ? 50 : 30, display: "grid", gap: 6, fontSize: 12 }}>
                   <div style={{ color: "var(--text-dim)", wordBreak: "break-word" }}>{j.project}</div>
-                  {j.note && <div style={{ color: "var(--text-dim)" }}>{j.note}</div>}
+                  {j.note && (j.state === "failed" && splitReason(j.note).details ? (
+                    <div style={{ color: "var(--text-dim)" }}>
+                      {splitReason(j.note).plain}
+                      <details><summary style={{ cursor: "pointer", color: "var(--text-muted)" }}>Technical details</summary><span style={{ wordBreak: "break-word" }}>{splitReason(j.note).details}</span></details>
+                    </div>
+                  ) : <div style={{ color: "var(--text-dim)" }}>{j.note}</div>)}
                   {j.no_captions && j.captions && (
                     <div style={{ color: "var(--text-dim)" }}>
                       Captions off: {j.captions.switched_off ?? 0} caption clips switched off{j.captions.caption_tracks?.length ? ` (tracks ${j.captions.caption_tracks.join(", ")} and captions elsewhere)` : ""}; {j.captions.kept ?? 0} other text clips kept (titles, names, labels).

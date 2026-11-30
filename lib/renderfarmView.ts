@@ -154,6 +154,21 @@ export function reasonText(detail: string): string {
 // a server or PC path or a link: /Insanity/..., /Volumes/..., any /word/word, C:\... or D:/..., \\PC\share, http(s)://...
 const PATH = /(?:\(\s*\w+\s+)?(?:(?:^|(?<=[\s('"=]))\/[^\s/]+\/|[A-Za-z]:[\\/]|\\\\|https?:\/\/)/i;
 
+// raw Windows / Premiere texts the farm passes on, said in plain words (the raw text stays under "Technical details")
+const KNOWN_REASONS: [RegExp, string][] = [
+  [/process\s+"?\d+"?\s+not found|PID\s+\d+.*could not be terminated/i, "Premiere closed or froze during the export. Retry usually works."],
+];
+
+/** "your time, GMT+8": says which clock the page uses (B8). "" when the browser cannot name it. */
+export function zoneLabel(now = Date.now()): string {
+  try {
+    const part = new Intl.DateTimeFormat("en-GB", { timeZoneName: "shortOffset" }).formatToParts(new Date(now)).find((x) => x.type === "timeZoneName");
+    return part ? `your time, ${part.value}` : "your time";
+  } catch {
+    return "your time";
+  }
+}
+
 /**
  * One failure reason split for people: `plain` (never a path, first letter capital) and `details` (the full farm text,
  * only when it says more than `plain`). Both empty when there is no reason.
@@ -161,6 +176,8 @@ const PATH = /(?:\(\s*\w+\s+)?(?:(?:^|(?<=[\s('"=]))\/[^\s/]+\/|[A-Za-z]:[\\/]|\
 export function splitReason(text: string): { plain: string; details: string } {
   const full = reasonText(text);
   if (!full) return { plain: "", details: "" };
+  const known = KNOWN_REASONS.find(([re]) => re.test(full));
+  if (known) return { plain: known[1], details: full };
   const at = full.search(PATH);
   let plain = at < 0 ? full : full.slice(0, at);
   for (let prev = ""; prev !== plain; ) {

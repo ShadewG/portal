@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  collapseActivity, failedReason, farmCounts, fmtRange, fmtWhen, noticeText, notionHref, parseFarmTime, premiereLine, splitReason, topLine,
+  collapseActivity, failedReason, farmCounts, fmtRange, fmtWhen, noticeText, notionHref, parseFarmTime, premiereLine, splitReason, topLine, zoneLabel,
 } from "../lib/renderfarmView.ts";
 
 let n = 0;
@@ -96,6 +96,12 @@ ok("failed reason: no leading ':', no server path on the line, full text in deta
   assert.deepEqual(splitReason("[texted] 'M_PC-1' : comp not found episode=IB89"), { plain: "Comp not found", details: "" });
   assert.equal(splitReason("C:\\RenderFarm\\x.aep missing").plain, "The render failed");
   assert.deepEqual(splitReason(""), { plain: "", details: "" });
+  // live 30 Nov: raw Windows process texts become plain words, raw text kept as details
+  const pnf = splitReason('export: ERROR: The process "29724" not found.');
+  assert.equal(pnf.plain, "Premiere closed or froze during the export. Retry usually works.");
+  assert.match(pnf.details, /29724/);
+  assert.equal(splitReason("The process with PID 120036 (child process of PID 105972) could not be terminated.").plain, "Premiere closed or froze during the export. Retry usually works.");
+  assert.match(zoneLabel(), /^your time(, (GMT|UTC)[+-]?[0-9:]*)?$/);
   assert.deepEqual(splitReason("[texted] 'X' "), { plain: "", details: "" });
 });
 ok("a failed card with a blank reason takes its newest failure from the history, else none", () => {

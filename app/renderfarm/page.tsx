@@ -2,7 +2,7 @@
 
 import { createElement, useCallback, useEffect, useState, type CSSProperties } from "react";
 import PremiereQueue from "./PremiereQueue";
-import { collapseActivity, failedReason, farmCounts, fmtRange, fmtWhen, noticeText, notionHref, parseFarmTime, reasonText, splitReason, topLine, type PremiereJobLite } from "@/lib/renderfarmView";
+import { collapseActivity, failedReason, zoneLabel, farmCounts, fmtRange, fmtWhen, noticeText, notionHref, parseFarmTime, reasonText, splitReason, topLine, type PremiereJobLite } from "@/lib/renderfarmView";
 
 const REFRESH_MS = 5000;
 
@@ -288,7 +288,7 @@ export default function RenderFarmPage() {
         <h1 style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: 0 }}>Render Farm</h1>
         {data && (
           <span style={{ marginLeft: "auto", fontSize: 11, color: stale || error ? "var(--red)" : "var(--text-muted)" }}>
-            {error ? `▲ ${error === FARM_DOWN ? "The render PC is not answering" : error}` : stale ? `▲ No update for ${fmtDuration(Math.round((now - (lastOk ?? now)) / 1000))}` : `Updated ${when(data.generatedAt, zone)}`}
+            {error ? `▲ ${error === FARM_DOWN ? "The render PC is not answering" : error}` : stale ? `▲ No update for ${fmtDuration(Math.round((now - (lastOk ?? now)) / 1000))}` : `Updated ${when(data.generatedAt, zone)} (${zoneLabel()})`}
           </span>
         )}
       </header>
@@ -445,6 +445,7 @@ export default function RenderFarmPage() {
                         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                           <span style={{ color: "var(--text-muted)", minWidth: 44 }}>{c.episode}</span>
                           <CardName c={c} />
+                          {when(c.lastEdited) && <span style={{ color: "var(--text-muted)", whiteSpace: "nowrap" }}>failed {when(c.lastEdited)}</span>}
                           {canControl && (
                             <button style={{ ...btn(), marginLeft: "auto", padding: "4px 8px" }} disabled={!!busy} onClick={() => requeue(c)}>
                               {busy === key ? "…" : "Re-queue"}
