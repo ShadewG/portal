@@ -19,6 +19,11 @@ export interface AppConfig {
   icon: string;
   color: string;
   status: "live" | "dev" | "offline";
+  /** SHELL-SPEC step 2 (R-3258, 30 Nov 2026): a team tool people may ask for. The bar lists it under Apps, "Other apps
+   *  (ask for access)", for people who cannot open it yet, linking to /no-access?want=<id>. Unset = never listed there
+   *  (personal and owner-only apps, investor dashboards, KPI, hiring, Frontwind, old tools, guest entries). Departments
+   *  stays unset: it has no Portal gate, so the no-access page refuses an ask for it (lib/accessRequests.ts retiredGrant). */
+  askable?: boolean;
 }
 
 const localOrigins = [
@@ -74,6 +79,7 @@ export const sections: AppSection[] = [
         icon: "▣",
         color: "#c08a3e",
         status: "live",
+        askable: true,
       },
       {
         id: "patreon",
@@ -97,6 +103,7 @@ export const sections: AppSection[] = [
         icon: "🗂",
         color: "#3987e5",
         status: "live",
+        askable: true,
       },
       {
         id: "ayoub-private-assistant",
@@ -120,6 +127,7 @@ export const sections: AppSection[] = [
         icon: "🛡",
         color: "#ef4444",
         status: "live",
+        askable: true,
       },
       {
         id: "insanity-extension",
@@ -146,6 +154,7 @@ export const sections: AppSection[] = [
         icon: "🎓",
         color: "#37c2a0",
         status: "live",
+        askable: true,
       },
       {
         id: "frontwind-dubbing",
@@ -202,6 +211,7 @@ export const sections: AppSection[] = [
         icon: "📋",
         color: "#3b82f6",
         status: "live",
+        askable: true,
       },
       {
         id: "autobot",
@@ -214,6 +224,7 @@ export const sections: AppSection[] = [
         icon: "⚙",
         color: "#22c55e",
         status: "live",
+        askable: true,
       },
       {
         id: "police-report-analyzer",
@@ -225,6 +236,7 @@ export const sections: AppSection[] = [
         icon: "🔍",
         color: "#8b5cf6",
         status: "live",
+        askable: true,
       },
       {
         id: "pd-lookup",
@@ -253,6 +265,7 @@ export const sections: AppSection[] = [
         icon: "🧩",
         color: "#f97316",
         status: "live",
+        askable: true,
       },
       {
         // Owner, 13 Nov 2026: Video Review is its own app, for everyone on the Insanity Discord server ("only giving
@@ -270,6 +283,7 @@ export const sections: AppSection[] = [
         icon: "▶",
         color: "#22c55e",
         status: "live",
+        askable: true,
       },
     ],
   },
