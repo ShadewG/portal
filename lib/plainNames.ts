@@ -21,7 +21,7 @@ const PLAIN: Record<string, Plain> = {
   "cases-dashboard": { name: "Cases", line: "Case pipeline numbers for investors." },
   "kpi": { name: "KPI", line: "The monthly numbers." },
   "foia-researcher": { name: "FOIA Researcher", line: "Writes and tracks FOIA requests." },
-  "autobot": { name: "WorkStation", line: "The case workspace: documents, sorting and case work." },
+  "autobot": { name: "WorkStation", line: "Your cases: documents, sorting and case work." },
   "police-report-analyzer": { name: "Police Report Analyzer", line: "Reads a police report: names, timeline and red flags." },
   "pd-lookup": { name: "Departments", line: "Police department contacts and FOIA details." },
   "foia-sorter": { name: "FOIA Sorter", line: "Every FOIA case: people, media, timeline and storyboard." },
