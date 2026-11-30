@@ -187,7 +187,7 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
   }, [people, q, filter, state?.baseline]);
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)", paddingBottom: 80 }}>
       <header className="ax-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <a href="/" style={{ color: "var(--text-dim)", textDecoration: "none", fontSize: 13 }}>Apps</a>
@@ -201,7 +201,7 @@ export default function AccessDashboard({ can, isOwner }: { can: Can; isOwner: b
       </header>
       <nav className="ax-tabs" role="tablist" aria-label="Access sections">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} className="ax-tab" onClick={() => setTab(t.id)}>{t.label}</button>
+          <button key={t.id} role="tab" aria-selected={tab === t.id} className="ax-tab" onClick={(e) => { setTab(t.id); e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }); }}>{t.label}</button>
         ))}
       </nav>
       <main className="ax-main">

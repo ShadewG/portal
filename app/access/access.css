@@ -3,8 +3,8 @@
 
 .ax-main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 140px; }
 .ax-header { border-bottom: 1px solid var(--border); padding: 14px clamp(14px, 4vw, 28px); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
-.ax-tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--border); padding: 0 clamp(6px, 3vw, 20px); }
-.ax-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 12px 10px; cursor: pointer; min-height: 40px; }
+.ax-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; gap: 0; border-bottom: 1px solid var(--border); padding: 0 clamp(6px, 3vw, 20px); }
+.ax-tab { flex: 0 0 auto; white-space: nowrap; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 12px 10px; cursor: pointer; min-height: 40px; }
 .ax-tab:hover { color: var(--text); }
 .ax-tab[aria-selected="true"] { color: var(--amber); border-bottom-color: var(--amber); }
 
