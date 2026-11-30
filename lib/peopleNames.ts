@@ -38,6 +38,9 @@ export async function nameBook(now = Date.now()): Promise<NameBook> {
 
 /** The person's real name, or null when the directory does not know them (or knows them only by the same handle). */
 export function realName(book: NameBook, p: { discordId: string; username: string }): string | null {
+  // Training's demo accounts (non-Discord ids demo-tutorial, demo-guides) share the username InsanityBot; name them by
+  // purpose so the Access list does not show two identical rows (R-3266 A4, 30 Nov 2026).
+  if (/^demo-[a-z0-9-]+$/.test(p.discordId)) return `Demo account (${p.discordId.slice(5)})`;
   const name = book.byDiscordId.get(p.discordId) ?? book.byUsername.get(p.username.toLowerCase()) ?? null;
   return name && name.toLowerCase() !== p.username.toLowerCase() ? name : null;
 }
