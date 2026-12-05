@@ -280,7 +280,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
         </span>
         <span style={{ fontSize: 11, color: "var(--text-muted)" }}>After Effects always renders first; downloads run alongside it.</span>
         {canControl && (
-          <button style={{ ...btn(adding ? "normal" : "primary"), marginLeft: "auto" }} onClick={() => setAdding((v) => !v)}>
+          <button className="rf-tap" style={{ ...btn(adding ? "normal" : "primary"), marginLeft: "auto" }} onClick={() => setAdding((v) => !v)}>
             {adding ? "Close" : "+ Add projects"}
           </button>
         )}
@@ -289,7 +289,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
       {error && (
         <p style={{ color: "var(--red)", fontSize: 12, margin: "0 0 8px", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           {error}
-          <button style={btn("normal", true)} onClick={() => void load()}>Try again</button>
+          <button className="rf-tap" style={btn("normal", true)} onClick={() => void load()}>Try again</button>
         </p>
       )}
       {notice && <p style={{ color: notice.ok ? "var(--green)" : "var(--red)", fontSize: 12, margin: "0 0 8px" }}>{notice.text}</p>}
@@ -354,7 +354,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                 </label>
               ))}
               {hiddenCount > 0 && (
-                <button style={{ ...btn("normal", true), justifySelf: "start", marginTop: 4 }} onClick={() => setShowOld((v) => !v)}>
+                <button className="rf-tap" style={{ ...btn("normal", true), justifySelf: "start", marginTop: 4 }} onClick={() => setShowOld((v) => !v)}>
                   {showOld ? "Hide old copies and auto-saves" : `Show ${hiddenCount} old copies and auto-saves`}
                 </button>
               )}
@@ -367,11 +367,11 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
           </details>
 
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <button style={btn("primary")} disabled={busy === "add"} onClick={addPicked}>
+            <button className="rf-tap" style={btn("primary")} disabled={busy === "add"} onClick={addPicked}>
               {busy === "add" ? "Adding…" : `Add ${picked.size + paste.split(/\r?\n/).filter((s) => /\.prproj$/i.test(s.trim())).length || ""} to the queue`}
             </button>
             {picked.size > 0 && (
-              <button style={btn()} onClick={() => setPicked(new Set())}>Clear selection</button>
+              <button className="rf-tap" style={btn()} onClick={() => setPicked(new Set())}>Clear selection</button>
             )}
             <span style={{ fontSize: 11, color: "var(--text-muted)" }}>Each project is read first; anything that would stop or change the render is listed for a decision.</span>
           </div>
@@ -381,20 +381,20 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
       {canControl && selList.length > 0 && (
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 8, padding: "6px 8px", border: "1px solid var(--border)" }}>
           <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{selList.length} selected</span>
-          <button style={btn("normal", true)} onClick={() => moveMany(selList, "top")}>Move to top</button>
-          <button style={btn("normal", true)} onClick={() => moveMany(selList, "bottom")}>Move to end</button>
-          <button style={btn("normal", true)} onClick={() => bulk("hold", selList)}>Hold</button>
-          <button style={btn("normal", true)} onClick={() => bulk("resume", selList)}>Resume</button>
+          <button className="rf-tap" style={btn("normal", true)} onClick={() => moveMany(selList, "top")}>Move to top</button>
+          <button className="rf-tap" style={btn("normal", true)} onClick={() => moveMany(selList, "bottom")}>Move to end</button>
+          <button className="rf-tap" style={btn("normal", true)} onClick={() => bulk("hold", selList)}>Hold</button>
+          <button className="rf-tap" style={btn("normal", true)} onClick={() => bulk("resume", selList)}>Resume</button>
           {confirmRemove ? (
             <>
               <span style={{ fontSize: 11, color: "var(--red)" }}>Remove {confirmRemove.length} and delete their files on the PC?</span>
-              <button style={btn("danger", true)} onClick={() => { const r = confirmRemove; setConfirmRemove(null); void bulk("remove", r); }}>Yes, remove</button>
-              <button style={btn("normal", true)} onClick={() => setConfirmRemove(null)}>No</button>
+              <button className="rf-tap" style={btn("danger", true)} onClick={() => { const r = confirmRemove; setConfirmRemove(null); void bulk("remove", r); }}>Yes, remove</button>
+              <button className="rf-tap" style={btn("normal", true)} onClick={() => setConfirmRemove(null)}>No</button>
             </>
           ) : (
-            <button style={btn("danger", true)} onClick={() => setConfirmRemove(selList)}>Remove</button>
+            <button className="rf-tap" style={btn("danger", true)} onClick={() => setConfirmRemove(selList)}>Remove</button>
           )}
-          <button style={{ ...btn("normal", true), marginLeft: "auto" }} onClick={() => setSelected(new Set())}>Clear</button>
+          <button className="rf-tap" style={{ ...btn("normal", true), marginLeft: "auto" }} onClick={() => setSelected(new Set())}>Clear</button>
         </div>
       )}
 
@@ -431,7 +431,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                 {canControl && <input type="checkbox" checked={selected.has(j.job)} onChange={() => toggle(setSelected, j.job)} aria-label={`Select ${j.title}`} />}
                 <span style={{ fontSize: 12, color: "var(--text-muted)", width: 20, textAlign: "right" }}>{idx + 1}</span>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: tone(j), flex: "none" }} />
-                <button onClick={() => toggle(setOpen, j.job)} style={{ background: "none", border: "none", padding: 0, color: "var(--text)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", minWidth: 0, flex: "1 1 220px" }}>
+                <button className="rf-tall" onClick={() => toggle(setOpen, j.job)} style={{ background: "none", border: "none", padding: 0, color: "var(--text)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", minWidth: 0, flex: "1 1 220px" }}>
                   <span style={{ fontSize: 13, fontWeight: 600, wordBreak: "break-word" }}>{j.title.replace(/\.prproj$/i, "")}</span>
                   {j.no_captions && (
                     <span style={{ marginLeft: 6, fontSize: 10, padding: "1px 5px", border: "1px solid var(--border)", color: "var(--text-dim)", whiteSpace: "nowrap" }}>No captions</span>
@@ -447,15 +447,32 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                   </span>
                 </button>
                 {canControl && (
-                  <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>
-                    <button style={btn("normal", true)} title="Move up" disabled={idx === 0} onClick={() => move(j.job, idx - 1)}>↑</button>
-                    <button style={btn("normal", true)} title="Move down" disabled={idx === active.length - 1} onClick={() => move(j.job, idx + 1)}>↓</button>
-                    <button style={btn("normal", true)} title="Move to the top" disabled={idx === 0} onClick={() => move(j.job, 0)}>Top</button>
+                  /* S13 (R-3254): at most two buttons and a "..." menu per row; "Approve" says what it does. */
+                  <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                     {j.state === "needs_attention" && (
-                      <button style={btn("primary", true)} disabled={!!busy} onClick={() => action(j.job, "approve")} title="Render it anyway with what is listed">Approve</button>
+                      <button className="rf-tap" style={btn("normal", true)} disabled={!!busy} onClick={() => action(j.job, "approve")} title="Render it anyway with what is listed">
+                        {approveText(j.blockers.length)}
+                      </button>
                     )}
-                    {j.state === "failed" && <button style={btn("primary", true)} disabled={!!busy} onClick={() => action(j.job, "retry")}>Retry</button>}
-                    <button style={btn("normal", true)} disabled={!!busy} onClick={() => action(j.job, j.held ? "resume" : "hold")}>{j.held ? "Resume" : "Hold"}</button>
+                    {j.state === "failed" && <button className="rf-tap" style={btn("primary", true)} disabled={!!busy} onClick={() => action(j.job, "retry")}>Try again</button>}
+                    <button className="rf-tap" style={btn("normal", true)} disabled={!!busy} onClick={() => action(j.job, j.held ? "resume" : "hold")}>{j.held ? "Resume" : "Hold"}</button>
+                    {confirmRemove?.length === 1 && confirmRemove[0] === j.job ? (
+                      <>
+                        <span style={{ fontSize: 11, color: "var(--red)" }}>Remove and delete its files on the PC?</span>
+                        <button className="rf-tap" style={btn("danger", true)} onClick={() => { setConfirmRemove(null); void action(j.job, "remove"); }}>Yes</button>
+                        <button className="rf-tap" style={btn("normal", true)} onClick={() => setConfirmRemove(null)}>No</button>
+                      </>
+                    ) : (
+                      <RowMenu
+                        title={j.title}
+                        items={[
+                          { text: "Move to the top", disabled: idx === 0, run: () => move(j.job, 0) },
+                          { text: "Move up", disabled: idx === 0, run: () => move(j.job, idx - 1) },
+                          { text: "Move down", disabled: idx === active.length - 1, run: () => move(j.job, idx + 1) },
+                          { text: "Remove", danger: true, run: () => setConfirmRemove([j.job]) },
+                        ]}
+                      />
+                    )}
                   </span>
                 )}
               </div>
@@ -505,15 +522,6 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                     ) : (
                       <span style={{ color: "var(--text-dim)" }}>{(data?.presets || []).find((p) => p.id === j.preset)?.label || j.preset}</span>
                     )}
-                    {canControl && (confirmRemove?.length === 1 && confirmRemove[0] === j.job ? (
-                      <>
-                        <span style={{ color: "var(--red)" }}>Remove and delete its files on the PC?</span>
-                        <button style={btn("danger", true)} onClick={() => { setConfirmRemove(null); void action(j.job, "remove"); }}>Yes</button>
-                        <button style={btn("normal", true)} onClick={() => setConfirmRemove(null)}>No</button>
-                      </>
-                    ) : (
-                      <button style={btn("danger", true)} onClick={() => setConfirmRemove([j.job])}>Remove</button>
-                    ))}
                   </div>
                   <div style={{ color: "var(--text-muted)", fontSize: 11 }}>Added {ago(j.added)}{j.added_by ? ` by ${j.added_by}` : ""}</div>
                 </div>
@@ -538,7 +546,7 @@ export default function PremiereQueue({ onJobs, onDown }: { onJobs?: (jobs: PJob
                   </span>
                 </span>
                 {j.review_url && (
-                  <a href={j.review_url} target="_blank" rel="noopener noreferrer" style={{ ...btn("normal", true), textDecoration: "none" }}>Review</a>
+                  <a href={j.review_url} target="_blank" rel="noopener noreferrer" className="rf-tap" style={{ ...btn("normal", true), textDecoration: "none" }}>Review</a>
                 )}
               </div>
             ))}
@@ -556,4 +564,54 @@ function toggle(set: (fn: (s: Set<string>) => Set<string>) => void, id: string) 
     else n.add(id);
     return n;
   });
+}
+
+/** "Approve" in plain words (S13): it renders with the listed problems left as they are. */
+export function approveText(n: number): string {
+  return n > 0 ? `Render with ${n} issue${n === 1 ? "" : "s"}` : "Render anyway";
+}
+
+type MenuItem = { text: string; run: () => void; disabled?: boolean; danger?: boolean };
+
+/** The row's "..." menu: less-used actions, one tap away. Closes on a pick, Escape or a tap outside. */
+function RowMenu({ title, items }: { title: string; items: MenuItem[] }) {
+  const [open, setOpen] = useState(false);
+  // opens toward the side with room: on a phone the row's buttons sit on the left, on a desktop on the right
+  const [side, setSide] = useState<"left" | "right">("right");
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <span ref={box} style={{ position: "relative", display: "inline-flex" }}>
+      <button className="rf-tap" style={btn("normal", true)} aria-haspopup="menu" aria-expanded={open} aria-label={`More for ${title}`} onClick={() => {
+        const r = box.current?.getBoundingClientRect();
+        setSide(r && r.right < 190 ? "left" : "right");
+        setOpen((v) => !v);
+      }}>
+        ...
+      </button>
+      {open && (
+        <span role="menu" style={{ position: "absolute", [side]: 0, top: "calc(100% + 4px)", zIndex: 20, background: "var(--bg-surface)", border: "1px solid var(--border-bright)", display: "grid", minWidth: 170 }}>
+          {items.map((it) => (
+            <button
+              key={it.text}
+              role="menuitem"
+              className="rf-tap"
+              disabled={it.disabled}
+              onClick={() => { setOpen(false); it.run(); }}
+              style={{ ...btn(it.danger ? "danger" : "normal", true), border: "none", textAlign: "left", justifyContent: "flex-start", padding: "8px 12px", opacity: it.disabled ? 0.4 : 1 }}
+            >
+              {it.text}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
+  );
 }

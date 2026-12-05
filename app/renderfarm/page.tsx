@@ -116,6 +116,12 @@ function upDays(bootedAt: string | undefined, now: number): number | null {
 /** One clock (B8): every time on the page in the viewer's zone, "18:40" today, else "27 Nov, 18:40". */
 const when = (ts: string, zone?: string) => fmtWhen(parseFarmTime(ts, zone));
 
+/**
+ * S13 (R-3254): every button on the page is a 44 px target on a touch screen; on a desktop the compact
+ * size stays. Buttons opt in with className "rf-tap" (inline styles cannot hold a media query).
+ */
+const TAP_CSS = "@media (pointer: coarse) { .rf-tap { min-height: 44px; min-width: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; } .rf-tall { min-height: 44px; } }";
+
 const card: CSSProperties = { background: "var(--bg-surface)", border: "1px solid var(--border)", padding: 16 };
 const label: CSSProperties = { fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-muted)", margin: "0 0 10px" };
 const btn = (tone: "normal" | "danger" | "primary" = "normal"): CSSProperties => ({
@@ -137,10 +143,10 @@ function ReviewLinks({ path, small = false }: { path: string; small?: boolean })
   const style: CSSProperties = { ...btn(), textDecoration: "none", display: "inline-block", lineHeight: "normal", ...(small ? { padding: "1px 6px", fontSize: 10 } : {}) };
   return (
     <>
-      <a href={reviewUrl(path)} target="_blank" rel="noopener noreferrer" style={style} title="Open this render in Video Review">
+      <a className="rf-tap" href={reviewUrl(path)} target="_blank" rel="noopener noreferrer" style={style} title="Open this render in Video Review">
         Review
       </a>
-      <a href={reviewUrl(path, true)} target="_blank" rel="noopener noreferrer" style={style} title="Open Video Review with a ready guest link to copy">
+      <a className="rf-tap" href={reviewUrl(path, true)} target="_blank" rel="noopener noreferrer" style={style} title="Open Video Review with a ready guest link to copy">
         Share link
       </a>
     </>
@@ -262,19 +268,75 @@ export default function RenderFarmPage() {
   // the Premiere list not answering must not leave the line on "Counting renders..." (After Effects counts alone)
   const counts = data && (pjobs || pDown) ? farmCounts({ queue: data.queue.rows, failed: data.failed }, pjobs ?? []) : null;
 
+  // Recent activity: one list, shown open to operators and folded for the team (S1).
+  const activity = (
+    <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6, maxHeight: 420, overflowY: "auto" }}>
+      {collapseActivity(history).slice(0, 30).map((item, i) => {
+        if ("repeat" in item) {
+          const r = item.repeat;
+          return (
+            <li key={i} style={{ fontSize: 12, display: "grid", gridTemplateColumns: "96px 1fr", gap: 8 }}>
+              <span style={{ color: "var(--text-muted)" }}>{when(r.to, zone)}</span>
+              <span>
+                <span style={{ color: "var(--red)", fontWeight: 600 }}>
+                  <span style={{ wordBreak: "break-all" }}>{r.name}</span> failed {r.fails} times, {fmtRange(parseFarmTime(r.from, zone), parseFarmTime(r.to, zone))}
+                </span>
+                {reasonText(r.last.detail) && <Reason text={r.last.detail} />}
+                {r.earlier.filter((e) => splitReason(e.detail).plain).map((e, k) => (
+                  <div key={k} style={{ color: "var(--text-dim)", fontSize: 11, wordBreak: "break-word" }}>
+                    Earlier: {splitReason(e.detail).plain}{e.count > 1 ? ` (${e.count} times)` : ""}
+                  </div>
+                ))}
+              </span>
+            </li>
+          );
+        }
+        const h = item.row;
+        const playable = h.type === "DONE" ? deliveredPath(h.detail) : null;
+        const output = reviewablePath(h.type, h.detail);
+        const by = h.type === "DONE" ? askedBy(h, history) : null;
+        return (
+        <li key={i} style={{ fontSize: 12, display: "grid", gridTemplateColumns: "96px 1fr", gap: 8 }}>
+          <span style={{ color: "var(--text-muted)" }}>{when(h.timestamp, zone)}</span>
+          <span>
+            <span style={{ color: h.type === "FAIL" ? "var(--red)" : h.type === "DONE" ? "var(--green)" : "var(--text-dim)", fontWeight: 600 }}>{h.label}</span>{" "}
+            <span style={{ wordBreak: "break-all" }}>{h.name}</span>
+            {by && <span style={{ color: "var(--text-muted)" }}> · asked by {by}</span>}
+            {(playable || output) && (
+              <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 6, marginLeft: 6, verticalAlign: "middle" }}>
+                {playable && (
+                  <button
+                    className="rf-tap"
+                    style={{ ...btn(), padding: "1px 6px", fontSize: 10 }}
+                    onClick={() => setPlaying(renders.find((r) => r.path === playable) ?? { path: playable, name: h.name, episode: h.episode, kind: h.kind, timestamp: h.timestamp, alpha: /\.mov$/i.test(playable), by, zone })}
+                  >
+                    ▶ Play
+                  </button>
+                )}
+                {output && <ReviewLinks path={output} small />}
+              </span>
+            )}
+            {h.type === "FAIL" && <Reason text={h.detail} />}
+          </span>
+        </li>
+        );
+      })}
+    </ul>
+  );
+
   function ControlButton({ action, text, tone = "normal", guarded = false }: { action: string; text: string; tone?: "normal" | "danger" | "primary"; guarded?: boolean }) {
     const disabled = !!busy || !data?.controls.canControl;
     if (guarded && confirm === action) {
       return (
         <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
           <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{text}?</span>
-          <button style={btn("danger")} disabled={disabled} onClick={() => control(action)}>Yes</button>
-          <button style={btn()} onClick={() => setConfirm(null)}>No</button>
+          <button className="rf-tap" style={btn("danger")} disabled={disabled} onClick={() => control(action)}>Yes</button>
+          <button className="rf-tap" style={btn()} onClick={() => setConfirm(null)}>No</button>
         </span>
       );
     }
     return (
-      <button style={{ ...btn(tone), opacity: disabled ? 0.5 : 1 }} disabled={disabled} onClick={() => (guarded ? setConfirm(action) : control(action))}>
+      <button className="rf-tap" style={{ ...btn(tone), opacity: disabled ? 0.5 : 1 }} disabled={disabled} onClick={() => (guarded ? setConfirm(action) : control(action))}>
         {busy === action ? "…" : text}
       </button>
     );
@@ -293,19 +355,20 @@ export default function RenderFarmPage() {
         )}
       </header>
 
+      <style>{TAP_CSS}</style>
       <main style={{ maxWidth: 1180, margin: "0 auto", padding: "24px 16px 48px", display: "grid", gap: 16 }}>
         {forbidden && (
           <section style={{ ...card, display: "grid", gap: 8, maxWidth: 560 }}>
             <p style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>You do not have access to Render Farm yet.</p>
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-dim)" }}>Render Farm shows the team&apos;s After Effects and Premiere renders. Ask Samuel or Austin for access to Render Farm.</p>
-            <a href="/" style={{ ...btn(), textDecoration: "none", justifySelf: "start" }}>Go home</a>
+            <a className="rf-tap" href="/" style={{ ...btn(), textDecoration: "none", justifySelf: "start" }}>Go home</a>
           </section>
         )}
         {!forbidden && !data && !error && <p style={{ color: "var(--text-dim)" }}>Connecting to the render farm…</p>}
         {!forbidden && !data && error && (
           <section style={{ ...card, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
             <p style={{ margin: 0, fontSize: 14 }}>{error}</p>
-            <button style={btn()} onClick={() => void load()}>Try again</button>
+            <button className="rf-tap" style={btn()} onClick={() => void load()}>Try again</button>
           </section>
         )}
         {/* The Premiere queue lives on this server: show it even when the After Effects farm can't be reached. */}
@@ -430,7 +493,7 @@ export default function RenderFarmPage() {
                 {data.queue.errors.map((e) => (
                   <p key={e.episode + e.error} style={{ fontSize: 11, color: "var(--amber)", margin: "8px 0 0" }}>Could not read {e.episode || "a database"}: {e.error}</p>
                 ))}
-                {data.queue.checkedAt && <p style={{ fontSize: 10, color: "var(--text-muted)", margin: "10px 0 0" }}>Notion checked {when(data.queue.checkedAt, zone)}</p>}
+                {canControl && data.queue.checkedAt && <p style={{ fontSize: 10, color: "var(--text-muted)", margin: "10px 0 0" }}>Notion checked {when(data.queue.checkedAt, zone)}</p>}
               </section>
 
               {/* Failed */}
@@ -447,7 +510,7 @@ export default function RenderFarmPage() {
                           <CardName c={c} />
                           {when(c.lastEdited) && <span style={{ color: "var(--text-muted)", whiteSpace: "nowrap" }}>failed {when(c.lastEdited)}</span>}
                           {canControl && (
-                            <button style={{ ...btn(), marginLeft: "auto", padding: "4px 8px" }} disabled={!!busy} onClick={() => requeue(c)}>
+                            <button className="rf-tap" style={{ ...btn(), marginLeft: "auto", padding: "4px 8px" }} disabled={!!busy} onClick={() => requeue(c)}>
                               {busy === key ? "…" : "Re-queue"}
                             </button>
                           )}
@@ -462,61 +525,19 @@ export default function RenderFarmPage() {
               </section>
             </div>
 
+            {/* S1 (R-3254): the team sees renders, not the machine. Activity folds away; meters and checks are for operators. */}
+            {!canControl && (
+              <details style={card}>
+                <summary className="rf-tap" style={{ ...label, margin: 0, cursor: "pointer" }}>Recent activity</summary>
+                <div style={{ marginTop: 10 }}>{activity}</div>
+              </details>
+            )}
+            {canControl && (
             <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))" }}>
               {/* Activity */}
               <section style={card}>
                 <p style={label}>Recent activity</p>
-                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6, maxHeight: 420, overflowY: "auto" }}>
-                  {collapseActivity(history).slice(0, 30).map((item, i) => {
-                    if ("repeat" in item) {
-                      const r = item.repeat;
-                      return (
-                        <li key={i} style={{ fontSize: 12, display: "grid", gridTemplateColumns: "96px 1fr", gap: 8 }}>
-                          <span style={{ color: "var(--text-muted)" }}>{when(r.to, zone)}</span>
-                          <span>
-                            <span style={{ color: "var(--red)", fontWeight: 600 }}>
-                              <span style={{ wordBreak: "break-all" }}>{r.name}</span> failed {r.fails} times, {fmtRange(parseFarmTime(r.from, zone), parseFarmTime(r.to, zone))}
-                            </span>
-                            {reasonText(r.last.detail) && <Reason text={r.last.detail} />}
-                            {r.earlier.filter((e) => splitReason(e.detail).plain).map((e, k) => (
-                              <div key={k} style={{ color: "var(--text-dim)", fontSize: 11, wordBreak: "break-word" }}>
-                                Earlier: {splitReason(e.detail).plain}{e.count > 1 ? ` (${e.count} times)` : ""}
-                              </div>
-                            ))}
-                          </span>
-                        </li>
-                      );
-                    }
-                    const h = item.row;
-                    const playable = h.type === "DONE" ? deliveredPath(h.detail) : null;
-                    const output = reviewablePath(h.type, h.detail);
-                    const by = h.type === "DONE" ? askedBy(h, history) : null;
-                    return (
-                    <li key={i} style={{ fontSize: 12, display: "grid", gridTemplateColumns: "96px 1fr", gap: 8 }}>
-                      <span style={{ color: "var(--text-muted)" }}>{when(h.timestamp, zone)}</span>
-                      <span>
-                        <span style={{ color: h.type === "FAIL" ? "var(--red)" : h.type === "DONE" ? "var(--green)" : "var(--text-dim)", fontWeight: 600 }}>{h.label}</span>{" "}
-                        <span style={{ wordBreak: "break-all" }}>{h.name}</span>
-                        {by && <span style={{ color: "var(--text-muted)" }}> · asked by {by}</span>}
-                        {(playable || output) && (
-                          <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 6, marginLeft: 6, verticalAlign: "middle" }}>
-                            {playable && (
-                              <button
-                                style={{ ...btn(), padding: "1px 6px", fontSize: 10 }}
-                                onClick={() => setPlaying(renders.find((r) => r.path === playable) ?? { path: playable, name: h.name, episode: h.episode, kind: h.kind, timestamp: h.timestamp, alpha: /\.mov$/i.test(playable), by, zone })}
-                              >
-                                ▶ Play
-                              </button>
-                            )}
-                            {output && <ReviewLinks path={output} small />}
-                          </span>
-                        )}
-                        {h.type === "FAIL" && <Reason text={h.detail} />}
-                      </span>
-                    </li>
-                    );
-                  })}
-                </ul>
+                {activity}
               </section>
 
               {/* Machine */}
@@ -555,6 +576,7 @@ export default function RenderFarmPage() {
                 </ul>
               </section>
             </div>
+            )}
           </>
         )}
       </main>
@@ -582,7 +604,6 @@ function RenderTile({ r, onPlay }: { r: Render; onPlay: () => void }) {
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
           )}
-          {broken && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 11, color: "var(--text-muted)" }}>No thumbnail</span>}
           <span style={{ position: "absolute", left: 8, bottom: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,.65)", display: "grid", placeItems: "center", color: "#fff", fontSize: 12 }}>▶</span>
           {r.alpha && <span style={{ position: "absolute", right: 6, top: 6, fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", padding: "2px 5px", background: "rgba(0,0,0,.65)", color: "#fff" }}>ALPHA</span>}
         </span>
@@ -675,7 +696,7 @@ function Player({ r, onClose }: { r: Render; onClose: () => void }) {
           <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{meta(r)}</span>
           <span style={{ marginLeft: "auto", display: "inline-flex", flexWrap: "wrap", gap: 8 }}>
             <ReviewLinks path={r.path} />
-            <button style={btn()} onClick={onClose}>Close</button>
+            <button className="rf-tap" style={btn()} onClick={onClose}>Close</button>
           </span>
         </div>
         {media?.ready && media.url && engine ? (
